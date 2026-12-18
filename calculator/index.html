@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Калькулятор — заказать шкаф | Мебель</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Москва · ул. Лесная, 5 · шоурум ежедневно 10:00–20:00</span><span><b>+7 (495) 120-45-45</b> · выезд замерщика бесплатно</span></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#f1ddc3" stroke-width="1.7"/><path d="M12 3v18M8.5 9.5v2.5M15.5 9.5v2.5" stroke="#c99a5b" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Мебель</b><small>шкафы на заказ</small></span></a>
+    <nav class="main">
+      <a href="./">Главная</a>
+      <a href="projects/">Наши проекты</a>
+      <a href="step/">Этапы работы</a>
+      <a href="contacts/">Контакты</a>
+      <a href="calculator/" class="active">Калькулятор</a>
+    </nav>
+    <div class="head-phone"><b>+7 (495) 120-45-45</b><span>Ежедневно 10:00–20:00</span></div>
+    <button class="burger" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumbs"><a href="./">Главная</a> → Калькулятор</div>
+      <div class="kicker">Форма BF310N · расчёт за 1 минуту</div>
+      <h1 class="h1" style="font-size:clamp(34px,4.4vw,56px);margin-top:10px">Калькулятор шкафа</h1>
+      <p class="lead">Соберите свой шкаф: выберите стиль, материал и количество полок. Стоимость пересчитывается сразу, а заявка с готовой сметой уходит в TildaCRM.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc-wrap">
+        <div class="calc-card reveal">
+          <h3 class="h3">Заказать шкаф</h3>
+          <p class="lead" style="font-size:14px;margin-top:4px">Поля со звёздочкой обязательны. Менеджер перезвонит, уточнит размеры и зафиксирует смету.</p>
+          <form id="calcForm" novalidate>
+            <div class="f2">
+              <div class="field">
+                <label for="cName">Имя *</label>
+                <input class="inp" id="cName" name="name" placeholder="Иван" autocomplete="name">
+                <div class="err-msg" id="eName">Введите имя</div>
+              </div>
+              <div class="field">
+                <label for="cPhone">Телефон *</label>
+                <input class="inp" id="cPhone" name="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel">
+                <div class="err-msg" id="ePhone">Введите телефон в формате +7</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cDate">Дата доставки *</label>
+              <input class="inp" id="cDate" name="date" type="date">
+              <div class="err-msg" id="eDate">Выберите дату доставки</div>
+            </div>
+
+            <div class="field">
+              <label>Вопрос: в каком стиле шкаф? *</label>
+              <div class="style-opts" id="styleOpts">
+                <label class="style-opt"><input type="radio" name="style" value="classic" checked><div class="sw" style="background:linear-gradient(135deg,#d9c2a4,#a9825b)"></div><b>Классика</b><span>филёнка, карниз</span></label>
+                <label class="style-opt"><input type="radio" name="style" value="artdeco"><div class="sw" style="background:linear-gradient(135deg,#2f2a26,#c99a5b)"></div><b>Артдеко</b><span>латунь, геометрия</span></label>
+                <label class="style-opt"><input type="radio" name="style" value="loft"><div class="sw" style="background:linear-gradient(135deg,#5a5148,#1f1b18)"></div><b>Лофт</b><span>графит, дерево</span></label>
+                <label class="style-opt"><input type="radio" name="style" value="scandi"><div class="sw" style="background:linear-gradient(135deg,#f2ece2,#a9c4b2)"></div><b>Сканди</b><span>светлое дерево</span></label>
+              </div>
+            </div>
+
+            <div class="f2">
+              <div class="field">
+                <label>Количество полок *</label>
+                <div class="stepper">
+                  <button type="button" id="minus" aria-label="Уменьшить">−</button>
+                  <input id="cShelves" name="shelves" type="number" value="4" min="1" max="12" readonly>
+                  <button type="button" id="plus" aria-label="Увеличить">+</button>
+                </div>
+                <div class="hint" style="margin:6px 0 0">от 1 до 12 · каждая полка 2 200 ₽</div>
+              </div>
+              <div class="field">
+                <label for="cMat">Материал *</label>
+                <div class="material-row">
+                  <select class="inp" id="cMat" name="material">
+                    <option value="ldsp">ЛДСП · коэффициент 1,0</option>
+                    <option value="mdf">МДФ · коэффициент 1,35</option>
+                    <option value="dvp">ДВП · коэффициент 0,8</option>
+                    <option value="pvh">ПВХ · коэффициент 1,15</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn block" type="submit" style="margin-top:22px;height:52px">Получить смету и отправить заявку</button>
+            <p class="muted" style="font-size:11.5px;margin-top:10px;text-align:center">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности. Данные уходят в TildaCRM.</p>
+          </form>
+          <div class="success-box" id="okBox">
+            <b>Спасибо! Заявка отправлена в TildaCRM (демо).</b>
+            <div id="okText" style="font-size:13.5px;margin-top:6px;line-height:1.55"></div>
+          </div>
+        </div>
+
+        <aside class="total-card reveal">
+          <div class="kicker">Предварительная смета</div>
+          <div class="total-price" id="totalPrice">68 800 ₽</div>
+          <div class="total-note">Цена «под ключ»: замер, проект, доставка и монтаж включены</div>
+          <div class="breakdown">
+            <div class="brow"><span>Корпус и фасады (<span id="bMatName">ЛДСП</span>)</span><b id="bBase">60 000 ₽</b></div>
+            <div class="brow"><span>Полки: <span id="bShelvesLabel">4</span> × 2 200 ₽</span><b id="bShelves">8 800 ₽</b></div>
+            <div class="brow"><span>Стиль: <span id="bStyleName">Классика</span></span><b id="bStyle">базовый</b></div>
+            <div class="brow"><span>Доставка и монтаж</span><b>0 ₽</b></div>
+            <div class="brow total"><span>Итого</span><b id="bTotal">68 800 ₽</b></div>
+          </div>
+          <div style="position:relative;z-index:1;margin-top:16px;background:#332921;border-radius:12px;padding:12px 14px;font-size:12px;color:#cdbcaa;line-height:1.5">Расчёт по формуле: (60 000 ₽ + полки × 2 200 ₽) × коэффициент материала × коэффициент стиля.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#f1ddc3" stroke-width="1.7"/><path d="M12 3v18M8.5 9.5v2.5M15.5 9.5v2.5" stroke="#c99a5b" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b style="color:#fff">Мебель</b><small style="color:#a4937f">шкафы на заказ</small></span></div>
+        <p class="about">Проектируем, производим и собираем шкафы по индивидуальным размерам в Москве и области. Своё производство, замер и проект — бесплатно.</p>
+        <p style="margin-top:14px;color:#fff;font-weight:700;font-size:17px">+7 (495) 120-45-45</p>
+      </div>
+      <div><h4>Меню</h4><a href="./">Главная</a><a href="projects/">Наши проекты</a><a href="step/">Этапы работы</a><a href="contacts/">Контакты</a><a href="calculator/">Калькулятор</a></div>
+      <div><h4>Задания Tilda</h4><a href="modifications/">Модификации</a><a href="shop/">Интернет-магазин</a><a href="news/">Новостные потоки</a><a href="portfolio/">Сайт-портфолио</a></div>
+      <div><h4>Контакты</h4><a href="tel:+74951204545">+7 (495) 120-45-45</a><a href="mailto:hello@mebel-schaf.ru">hello@mebel-schaf.ru</a><a href="contacts/">Москва, ул. Лесная, 5</a><a href="contacts/">Telegram · WhatsApp</a></div>
+    </div>
+    <div class="bottom"><span>© <span data-year>2026</span> «Мебель — шкафы на заказ». Прототип многостраничного сайта для Tilda.</span><span>Политика конфиденциальности · Публичная оферта</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  const MAT = {
+    ldsp:{name:'ЛДСП', k:1.0},
+    mdf:{name:'МДФ', k:1.35},
+    dvp:{name:'ДВП', k:0.8},
+    pvh:{name:'ПВХ', k:1.15}
+  };
+  const STYLE = {
+    classic:{name:'Классика', k:1.0, add:0},
+    artdeco:{name:'Артдеко', k:1.2, add:20},
+    loft:{name:'Лофт', k:1.1, add:10},
+    scandi:{name:'Сканди', k:1.05, add:5}
+  };
+  const BASE = 60000, SHELF = 2200;
+  const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' ₽';
+  const $ = id => document.getElementById(id);
+  const shelvesInput = $('cShelves'), matSel = $('cMat');
+
+  function currentStyle(){
+    const el = document.querySelector('input[name=style]:checked');
+    return el ? el.value : 'classic';
+  }
+  function calc(){
+    const shelves = Math.max(1, Math.min(12, parseInt(shelvesInput.value,10) || 1));
+    const mat = MAT[matSel.value], st = STYLE[currentStyle()];
+    const base = BASE * mat.k * st.k;
+    const shelfSum = shelves * SHELF * mat.k * st.k;
+    const total = Math.round((base + shelfSum)/100)*100;
+    $('totalPrice').textContent = fmt(total);
+    $('bTotal').textContent = fmt(total);
+    $('bMatName').textContent = mat.name;
+    $('bBase').textContent = fmt(base);
+    $('bShelvesLabel').textContent = shelves;
+    $('bShelves').textContent = fmt(shelfSum);
+    $('bStyleName').textContent = st.name;
+    $('bStyle').textContent = st.add ? '+' + st.add + '%' : 'базовый';
+    return {shelves, mat, st, total};
+  }
+  $('plus').addEventListener('click', () => { shelvesInput.value = Math.min(12, (+shelvesInput.value||1)+1); calc(); });
+  $('minus').addEventListener('click', () => { shelvesInput.value = Math.max(1, (+shelvesInput.value||1)-1); calc(); });
+  matSel.addEventListener('change', calc);
+  document.querySelectorAll('input[name=style]').forEach(r => r.addEventListener('change', calc));
+
+  const dateInput = $('cDate');
+  const tomorrow = new Date(Date.now() + 86400000);
+  dateInput.min = tomorrow.toISOString().slice(0,10);
+  dateInput.value = new Date(Date.now() + 14*86400000).toISOString().slice(0,10);
+  dateInput.addEventListener('change', () => $('eDate').classList.remove('show'));
+
+  const form = $('calcForm');
+  function setErr(input, msgEl, bad){
+    input.classList.toggle('err', bad);
+    msgEl.classList.toggle('show', bad);
+  }
+  document.querySelectorAll('#calcForm .inp').forEach(i => i.addEventListener('input', () => {
+    i.classList.remove('err');
+    const e = i.parentElement.querySelector('.err-msg'); if(e) e.classList.remove('show');
+  }));
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = $('cName'), phone = $('cPhone');
+    const digits = phone.value.replace(/\D/g,'');
+    const badName = !name.value.trim();
+    const badPhone = digits.length < 10;
+    const badDate = !dateInput.value;
+    setErr(name, $('eName'), badName);
+    setErr(phone, $('ePhone'), badPhone);
+    setErr(dateInput, $('eDate'), badDate);
+    if (badName || badPhone || badDate) { showToast('Проверьте выделенные поля'); return; }
+    const r = calc();
+    const d = new Date(dateInput.value);
+    const dateStr = d.toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+    $('okText').innerHTML = '<b>' + name.value.trim() + '</b>, ваш шкаф в стиле «' + r.st.name + '» из материала ' + r.mat.name + ' (' + r.shelves + ' полок) — <b>' + fmt(r.total) + '</b>.<br>Дата доставки: ' + dateStr + ' Телефон: ' + phone.value.trim() + '.<br>Менеджер перезвонит в течение 15 минут и подтвердит смету.';
+    $('okBox').classList.add('show');
+    showToast('Заявка отправлена в TildaCRM');
+    $('okBox').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

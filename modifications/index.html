@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Модификации — Мебель · шкафы на заказ</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.mods-section{padding:44px 0 20px}
+.mods-section .wrap{max-width:1200px}
+.page-tag{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:#f3e7d8;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;letter-spacing:.04em;margin-bottom:18px}
+.page-tag b{color:#e0ad79}
+.scroll-demo{width:100%;height:80px;overflow:auto;background:#fff;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;color:#5a4a3f;scrollbar-width:thin;scrollbar-color:#b27b4b #f0e6d9}
+.scroll-demo::-webkit-scrollbar{width:7px}
+.scroll-demo::-webkit-scrollbar-track{background:#f0e6d9;border-radius:99px}
+.scroll-demo::-webkit-scrollbar-thumb{background:#b27b4b;border-radius:99px}
+.zeroform{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center}
+.zeroform .zf{flex:1;height:32px;border-radius:8px;border:1.5px solid #d9c9b8;display:flex;align-items:center;padding:0 9px;font-size:12px;color:#9b8b7d}
+.zeroform .zb{height:32px;border-radius:8px;background:var(--wood);color:#fff;font-size:12px;font-weight:700;padding:0 14px;display:flex;align-items:center}
+.review{padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:#4a3c33}
+.review:last-child{border-bottom:none}
+.review b{display:block;font-size:12px;color:var(--ink)}
+.navlink{display:inline-flex;gap:22px;font-size:13px;font-weight:600}
+.navlink span{position:relative;cursor:pointer;padding-bottom:3px}
+.navlink span:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--wood);transition:.25s}
+.navlink span:hover:after{width:100%}
+.interesting{position:relative;overflow:hidden;border:2px solid var(--wood);background:transparent;color:var(--wood-d);border-radius:12px;padding:11px 22px;font-weight:700;font-size:13px;cursor:pointer;z-index:0}
+.interesting:before{content:"";position:absolute;inset:0;background:var(--wood);transform:translateY(101%);transition:.28s;z-index:-1}
+.interesting:hover{color:#fff}
+.interesting:hover:before{transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Москва · ул. Лесная, 5 · шоурум ежедневно 10:00–20:00</span><span><b>+7 (495) 120-45-45</b> · выезд замерщика бесплатно</span></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="./"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#f1ddc3" stroke-width="1.7"/><path d="M12 3v18M8.5 9.5v2.5M15.5 9.5v2.5" stroke="#c99a5b" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Мебель</b><small>шкафы на заказ</small></span></a>
+    <nav class="main">
+      <a href="./">Главная</a>
+      <a href="projects/">Наши проекты</a>
+      <a href="step/">Этапы работы</a>
+      <a href="contacts/">Контакты</a>
+      <a href="calculator/">Калькулятор</a>
+    </nav>
+    <div class="head-phone"><b>+7 (495) 120-45-45</b><span>Ежедневно 10:00–20:00</span></div>
+    <button class="burger" aria-label="Открыть меню"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumbs"><a href="./">Главная</a> → Модификации</div>
+      <div class="kicker">4 страницы · 15 модификаций Tilda</div>
+      <h1 class="h1" style="font-size:clamp(34px,4.4vw,56px);margin-top:10px">Модификации</h1>
+      <p class="lead">Все модификации из раздела собраны на четырёх страницах: интерактивные демо работают прямо здесь, а в Tilda каждая карточка — отдельный блок с кодом.</p>
+    </div>
+  </section>
+
+  <section class="mods-section">
+    <div class="wrap">
+      <div class="page-tag">Страница 1 · <b>4 модификации</b></div>
+      <div class="mod-grid">
+        <div class="mod"><div class="mt">1. Отзывы «Показать ещё»</div><div class="ms">Сначала видны 2 отзыва, остальные раскрываются по клику.</div><div class="demo" style="display:block;align-items:stretch"><div id="revList"><div class="review"><b>Мария, Москва</b>Шкаф встал идеально, замерщик приехал в тот же день.</div><div class="review"><b>Илья, Химки</b>Собрали за полдня, чисто. Рекомендую.</div><div class="review rev-extra" hidden><b>Ольга, Мытищи</b>Очень довольна цветом и подсветкой полок.</div><div class="review rev-extra" hidden><b>Сергей, Москва</b>Цена не изменилась после замера — приятно.</div></div><button class="demo-btn sm" id="revBtn" style="margin-top:10px;width:100%">Показать ещё</button></div></div>
+        <div class="mod"><div class="mt">2. Заголовок по центру</div><div class="ms">Выравнивание текста и контента по центру блока.</div><div class="demo" style="text-align:center"><div><div style="font-family:Georgia,serif;font-size:19px">Шкаф под вашу стену</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">Текст, кнопка и иконка — по центру</div><button class="demo-btn" style="margin-top:8px;padding:7px 14px;font-size:11.5px">Заказать замер</button></div></div></div>
+        <div class="mod"><div class="mt">3. Анимация навигации</div><div class="ms">Плавное подчёркивание пунктов меню при наведении.</div><div class="demo"><div class="navlink"><span>Главная</span><span>Проекты</span><span>Этапы</span><span>Контакты</span></div></div></div>
+        <div class="mod"><div class="mt">4. Аккордеон FAQ</div><div class="ms">Плавное раскрытие вопросов-ответов.</div><div class="demo" style="display:block;padding:8px 14px"><div class="acc-item open"><button class="acc-head">Сколько ждать шкаф?<span>＋</span></button><div class="acc-body">В среднем 18–21 день с момента подписания договора.</div></div><div class="acc-item"><button class="acc-head">Замер платный?<span>＋</span></button><div class="acc-body">Нет, выезд замерщика и проект бесплатны.</div></div><div class="acc-item"><button class="acc-head">Какая гарантия?<span>＋</span></button><div class="acc-body">5 лет на корпус и фурнитуру.</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mods-section" style="background:#efe7dc;padding-bottom:40px">
+    <div class="wrap">
+      <div class="page-tag">Страница 2 · <b>7 модификаций</b></div>
+      <div class="mod-grid">
+        <div class="mod"><div class="mt">5. Аккордеон с градиентными иконками</div><div class="ms">Иконки меняют цвет на градиент <code>#FF3434 → #E334FF</code>.</div><div class="demo" style="display:block;padding:8px 14px"><div class="acc-item open"><button class="acc-head">Доставка по Москве<span><span class="grad-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></span></button><div class="acc-body">Привезём в течение 1–3 дней после готовности.</div></div><div class="acc-item"><button class="acc-head">Сборка<span><span class="grad-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></span></span></button><div class="acc-body">Собираем за 1 день и вывозим упаковку.</div></div></div></div>
+        <div class="mod"><div class="mt">6. Zero-cart</div><div class="ms">Корзина внутри Zero Block с пересчётом суммы.</div><div class="demo"><div class="cart-zero"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h2l2 10h10l2-7H7"/><circle cx="10" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg> Корзина <b>3</b> · 42 300 ₽</div></div></div>
+        <div class="mod"><div class="mt">7. Кастомный курсор</div><div class="ms">Вместо системного — круглый курсор, который увеличивается при наведении.</div><div class="demo" style="padding:0"><div class="cursor-demo" id="cursorDemo">Наведите курсор сюда<div class="cursor-dot" id="cursorDot"></div></div></div></div>
+        <div class="mod"><div class="mt">8. Кастомный скроллбар</div><div class="ms">Тонкая полоса прокрутки в цвет бренда.</div><div class="demo" style="padding:10px"><div class="scroll-demo">Шкаф-купе «Лесная» — 142 000 ₽<br>Гардеробная «Ателье» — 168 000 ₽<br>Прихожая «Зеркало» — 96 000 ₽<br>Детский «Сканди» — 84 000 ₽<br>Шкаф «Лофт» — 131 000 ₽<br>Библиотека «Классика» — 124 000 ₽</div></div></div>
+        <div class="mod"><div class="mt">9. Цвет выделения текста</div><div class="ms">При выделении текст подсвечивается фирменным терракотовым.</div><div class="demo"><div class="selection">Выделите этот текст мышкой — фон станет <b>#B27B4B</b>, а буквы белыми.</div></div></div>
+        <div class="mod"><div class="mt">10. Интересные кнопки</div><div class="ms">Заливка «выезжает» снизу при наведении.</div><div class="demo"><button class="interesting">Заказать проект</button></div></div>
+        <div class="mod"><div class="mt">11. Кнопка-магнит</div><div class="ms">Кнопка слегка тянется за курсором.</div><div class="demo"><button class="demo-btn magnet" id="magnet">Рассчитать шкаф</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mods-section">
+    <div class="wrap">
+      <div class="page-tag">Страница 3 · <b>1 модификация</b></div>
+      <div class="mod" style="max-width:560px"><div class="mt">12. Color smoke</div><div class="ms">Цветной дым на фоне hero-блока: три размытых пятна медленно двигаются.</div><div class="demo" style="padding:0;min-height:130px"><div class="smoke-demo" style="height:130px;border-radius:0"><i></i><i></i><i></i><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Georgia,serif;font-size:24px;z-index:2">Шкафы на заказ</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="mods-section" style="background:#efe7dc;padding-bottom:48px">
+    <div class="wrap">
+      <div class="page-tag">Страница 4 · <b>3 модификации</b></div>
+      <div class="mod-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="mod"><div class="mt">13. Glitch-эффект текста</div><div class="ms">Заголовок с RGB-расслоением.</div><div class="demo"><span class="glitch" data-text="МЕБЕЛЬ">МЕБЕЛЬ</span></div></div>
+        <div class="mod"><div class="mt">14. Кнопка справа в форме Zero Block</div><div class="ms">Поле ввода и кнопка в одну строку.</div><div class="demo" style="padding:10px"><div class="zeroform"><div class="zf">Ваш телефон</div><div class="zb">Жду звонка</div></div></div></div>
+        <div class="mod"><div class="mt">15. Частицы (particles)</div><div class="ms">Лёгкие светящиеся точки на фоне блока.</div><div class="demo" style="padding:0;min-height:130px;background:#211b17"><div class="particles" id="particles" style="height:130px"></div></div></div>
+      </div>
+      <div class="cta-band reveal" style="margin-top:30px">
+        <div><h2 class="h2">Все модификации собраны<br>на одной странице проекта</h2><p class="lead">В Tilda каждая модификация подключается отдельным кодом в настройках блока. В прототипе — работающие демо.</p></div>
+        <a class="btn light" href="calculator/">Открыть калькулятор →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#f1ddc3" stroke-width="1.7"/><path d="M12 3v18M8.5 9.5v2.5M15.5 9.5v2.5" stroke="#c99a5b" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b style="color:#fff">Мебель</b><small style="color:#a4937f">шкафы на заказ</small></span></div>
+        <p class="about">Проектируем, производим и собираем шкафы по индивидуальным размерам в Москве и области. Своё производство, замер и проект — бесплатно.</p>
+        <p style="margin-top:14px;color:#fff;font-weight:700;font-size:17px">+7 (495) 120-45-45</p>
+      </div>
+      <div><h4>Меню</h4><a href="./">Главная</a><a href="projects/">Наши проекты</a><a href="step/">Этапы работы</a><a href="contacts/">Контакты</a><a href="calculator/">Калькулятор</a></div>
+      <div><h4>Задания Tilda</h4><a href="modifications/">Модификации</a><a href="shop/">Интернет-магазин</a><a href="news/">Новостные потоки</a><a href="portfolio/">Сайт-портфолио</a></div>
+      <div><h4>Контакты</h4><a href="tel:+74951204545">+7 (495) 120-45-45</a><a href="mailto:hello@mebel-schaf.ru">hello@mebel-schaf.ru</a><a href="contacts/">Москва, ул. Лесная, 5</a><a href="contacts/">Telegram · WhatsApp</a></div>
+    </div>
+    <div class="bottom"><span>© <span data-year>2026</span> «Мебель — шкафы на заказ». Прототип многостраничного сайта для Tilda.</span><span>Политика конфиденциальности · Публичная оферта</span></div>
+  </div>
+</footer>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  // 1. Показать ещё
+  const btn = document.getElementById('revBtn');
+  btn && btn.addEventListener('click', function(){
+    const extras = document.querySelectorAll('.rev-extra');
+    const open = extras[0] && !extras[0].hidden;
+    extras.forEach(e => e.hidden = open);
+    btn.textContent = open ? 'Показать ещё' : 'Свернуть';
+  });
+  // 4/5. Аккордеон
+  document.querySelectorAll('.acc-head').forEach(h => h.addEventListener('click', function(){
+    const item = h.closest('.acc-item');
+    item.classList.toggle('open');
+  }));
+  // 7. Кастомный курсор
+  const demo = document.getElementById('cursorDemo'), dot = document.getElementById('cursorDot');
+  if (demo && dot) {
+    demo.addEventListener('mousemove', e => {
+      const r = demo.getBoundingClientRect();
+      dot.style.left = (e.clientX - r.left) + 'px';
+      dot.style.top = (e.clientY - r.top) + 'px';
+    });
+  }
+  // 11. Магнит
+  const mag = document.getElementById('magnet');
+  if (mag) {
+    mag.addEventListener('mousemove', e => {
+      const r = mag.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+      mag.style.transform = 'translate(' + x*0.25 + 'px,' + y*0.35 + 'px)';
+    });
+    mag.addEventListener('mouseleave', () => { mag.style.transform = 'translate(0,0)'; });
+  }
+  // 15. Частицы
+  const pbox = document.getElementById('particles');
+  if (pbox) {
+    for (let i = 0; i < 26; i++) {
+      const d = document.createElement('i');
+      d.style.left = (Math.random()*100) + '%';
+      d.style.top = (Math.random()*100) + '%';
+      d.style.animationDelay = (-Math.random()*3) + 's';
+      d.style.animationDuration = (2 + Math.random()*2.5) + 's';
+      d.style.opacity = 0.3 + Math.random()*0.6;
+      pbox.appendChild(d);
+    }
+  }
+})();
+</script>
+</body>
+</html>
